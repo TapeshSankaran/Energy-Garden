@@ -1,6 +1,8 @@
 "use strict";
 
 // some code inspiration from previous work (CMPM 147)
+// (Camera Movement from class, Clouds and Tile Hashing made by myself within that project)
+
 
 //////////////
 // GLOBALS
@@ -112,7 +114,6 @@ function updateUI() {
   const modeLabel = document.getElementById("mode-label");
   const energyLabel = document.getElementById("energy-label");
 
-  // Read global vars from your sketch
   if (typeof mode !== "undefined") {
     modeLabel.textContent = "Mode: " + (mode === "plants" ? "Plants" : "Terrain");
   }
@@ -149,7 +150,7 @@ function draw() {
   let camera_delta = new p5.Vector(0, 0);
   camera_velocity.add(camera_delta);
   camera_offset.add(camera_velocity);
-  camera_velocity.mult(0.95); // cheap easing
+  camera_velocity.mult(0.95);
   if (camera_velocity.mag() < 0.01) {
     camera_velocity.setMag(0);
   }
