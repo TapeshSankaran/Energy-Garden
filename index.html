@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sound Garden 🌱</title>
+    <style>
+        html, body { margin: 0; overflow: hidden; background: #b0e0a8; }
+        canvas { display: block; }
+        #modeDisplay {
+            position: absolute; top: 10px; left: 10px;
+            font-family: sans-serif; background: rgba(255,255,255,0.7);
+            padding: 6px 10px; border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<canvas id="world"></canvas>
+    <div id="ui">
+        <div id="mode-label">Mode: 🌿 Plants</div>
+        <div id="energy-label">Movement Energy: 0</div>
+        <div id="energy-info">
+            <strong>Energy Thresholds:</strong><br>
+            <em>Plants Mode</em> → flower: &lt; 15, bush: 15–30, tree: &gt; 30 |        
+            <em>Terrain Mode</em> → pond: &lt; 15, ice: 15–30, hill: &gt; 30<br>
+            <strong>Controls</strong>
+            <em>Move</em> → WASD |
+            <em>Paint</em> → Mouse |
+            <em>Change Mode</em> → E |
+            <em>Change Brush Size</em> → Q
+        </div>
+    </div>
+<style>
+    em {
+        font-weight: bold;
+    }
+    #ui {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        font-family: monospace;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.5em;
+        pointer-events: none;
+    }
+    #energy-label {
+        margin-top: 5px;
+        color: #aef;
+    }
+    #mode-label {
+        font-weight: bold;
+        color: #ffd700;
+    }
+    #energy-info {
+        margin-top: 8px;
+        color: #ccc;
+        font-size: 12px;
+    }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
