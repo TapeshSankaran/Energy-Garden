@@ -76,6 +76,7 @@ function keyPressed() {                                             //   O P O
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
+  camera_offset.set(-width / 2, -height / 2);
 }
 
 function worldToScreen([world_x, world_y], [camera_x, camera_y]) {
@@ -160,9 +161,12 @@ function draw() {
   lastMouseX = mouseX;
   lastMouseY = mouseY;
 
+  print(width + ", " + height)
+
+  const camOffsetScreen = [camera_offset.x, camera_offset.y];
   let world_pos = screenToWorld(
-    [10.5*t_step_w-mouseX, 3.5*t_step_h + mouseY ],
-    [camera_offset.x, camera_offset.y]
+    [-(mouseX - width*0.4975), mouseY - height*0.4975],
+    [camera_offset.x + 0.33*width, camera_offset.y - 0.33*height]
   );
   hoveredTile = world_pos;
 
@@ -216,12 +220,14 @@ function draw() {
     }
   }
   
+  fill(50, 50, 50, 100)
+  ellipse(mouseX-width*0.4975, mouseY-height*0.4975 + 10, 20, 10)
   updateUI();
 }
 
 
 //////////////
-// TILES
+// TILES & Clouds
 //////////////
 function drawTile([world_x, world_y], [camera_x, camera_y]) {
   let [screen_x, screen_y] = worldToScreen([world_x, world_y], [camera_x, camera_y]);
@@ -253,10 +259,11 @@ function drawTile([world_x, world_y], [camera_x, camera_y]) {
     } else if (tt == "hill") {
       z = 6;
     }
+    
   }
 
   push();
-  translate(-500 - screen_x, -500 + screen_y);
+  translate(-width*0.33 - screen_x, -height*0.33 + screen_y);
   scale(1.5, 1.5);
   image(tileSet, 0, 0, TILE_W, TILE_H, tileType * 32, 32 * z, 32, 32);
   if (decoration != -1) {
@@ -272,10 +279,11 @@ function drawTile([world_x, world_y], [camera_x, camera_y]) {
       ) {
           let water = heights[tiles[key]] ? heights[tiles[key]] : 0;
           push();
-          translate(-500 - screen_x, -500 + screen_y);
+          translate(-width*0.33 - screen_x, -height*0.33 + screen_y);
           scale(1.5, 1.5);
-          fill(255, 255 - (mode == "terrain" ? 150 : 0), 255, 80-i*2);
-          noStroke();
+          fill(255, 255 - (mode == "terrain" ? 150 : 0), 255, 120 - i * 10);
+          stroke(255, 255, 255, 80);
+          strokeWeight(1);
           beginShape();
           vertex(0, -TILE_H / 4 + water);
           vertex(TILE_W / 2, 0 + water);
